@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Reactive project build files
+reactive-demo/target/
+
+# Temporary request files
+review.json

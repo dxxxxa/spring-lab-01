@@ -1,0 +1,24 @@
+package kz.iitu.springlab.config;
+
+import org.springframework.context.annotation.*;
+import org.springframework.core.annotation.Order;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@Profile("perf & benchmark")
+public class PerformanceSecurity {
+
+    @Bean
+    @Order(0)
+    public SecurityFilterChain performanceChain(
+            HttpSecurity http) throws Exception {
+
+        http.securityMatcher("/api/slow")
+            .authorizeHttpRequests(auth ->
+                auth.anyRequest().permitAll());
+
+        return http.build();
+    }
+}
+
